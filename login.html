@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>Platinum Club - Iniciar Sesión</title>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at center, #0f241c 0%, #08120e 70%, #040806 100%);
+        }
+        .brand-title {
+            font-family: 'Cinzel', serif;
+        }
+        .glass-card {
+            background: rgba(13, 26, 20, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+            transform: translateY(-1px);
+        }
+        .input-custom {
+            background: rgba(5, 15, 11, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .input-custom:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+            outline: none;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <!-- Tarjeta Principal de Login -->
+    <div class="glass-card p-8 md:p-10 rounded-2xl w-full max-w-md relative overflow-hidden">
+        
+        <!-- Adorno de luz dorada superior -->
+        <div class="absolute -top-12 -left-12 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+        <!-- Encabezado de Marca -->
+        <div class="text-center mb-8">
+            <h1 class="brand-title text-3xl font-bold tracking-widest text-white mb-1">
+                PLATINUM <span class="text-amber-400 text-xs tracking-widest block font-sans font-semibold mt-1">CLUB</span>
+            </h1>
+            <p class="text-xs text-emerald-200/60 tracking-wider uppercase mt-3">Acceso Exclusivo para Miembros</p>
+        </div>
+
+        <!-- Mensaje de Error (Oculto por defecto) -->
+        <div id="errorBox" class="hidden mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs text-center font-medium">
+            <!-- Mensaje dinámico -->
+        </div>
+
+        <!-- Formulario de Inicio de Sesión -->
+        <form id="loginForm" class="space-y-5">
+            
+            <!-- Campo Correo / Teléfono -->
+            <div>
+                <label class="block text-xs font-semibold text-amber-200/80 tracking-wider uppercase mb-2">Correo o Teléfono</label>
+                <input type="text" id="usuario" class="input-custom w-full px-4 py-3 rounded-xl text-white placeholder-gray-500 text-sm" placeholder="socio@platinumclub.com" required>
+            </div>
+
+            <!-- Campo Contraseña con Botón Mostrar/Ocultar -->
+            <div>
+                <div class="flex justify-between items-center mb-2">
+                    <label class="block text-xs font-semibold text-amber-200/80 tracking-wider uppercase">Contraseña</label>
+                    <a href="#" class="text-xs text-amber-400/80 hover:text-amber-300 transition">¿Olvidaste tu clave?</a>
+                </div>
+                <div class="relative">
+                    <input type="password" id="password" class="input-custom w-full px-4 py-3 pr-10 rounded-xl text-white placeholder-gray-500 text-sm" placeholder="••••••••" required>
+                    <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-amber-400 transition" aria-label="Mostrar u ocultar contraseña">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Botón Entrar -->
+            <button type="submit" id="btnEntrar" class="btn-gold w-full text-white font-bold py-3.5 px-4 rounded-xl text-sm tracking-wider uppercase mt-6">
+                Iniciar Sesión
+            </button>
+        </form>
+
+        <!-- Divisor -->
+        <div class="relative my-6 text-center">
+            <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-white/10"></div></div>
+            <span class="relative bg-[#0b1812] px-3 text-xs text-gray-400">o</span>
+        </div>
+
+        <!-- Enlace a Registro o Volver -->
+        <div class="space-y-3 text-center">
+            <p class="text-xs text-gray-400">
+                ¿Aún no tienes membresía? 
+                <a href="index.html#register" class="text-amber-400 font-semibold hover:underline">Únete al club</a>
+            </p>
+            <div>
+                <a href="index.html" class="inline-flex items-center text-xs text-gray-400 hover:text-white transition gap-1">
+                    <span>←</span> Volver a la página principal
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. Alternar Visibilidad de la Contraseña
+        const togglePasswordBtn = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+
+        togglePasswordBtn.addEventListener('click', function() {
+            const isPassword = passwordInput.getAttribute('type') === 'password';
+            passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+            this.classList.toggle('text-amber-400', isPassword);
+            this.classList.toggle('text-gray-400', !isPassword);
+        });
+
+        // 2. Cargar Usuario DEMO si LocalStorage está vacío
+        function cargarUsuariosDemo() {
+            const usuariosGuardados = localStorage.getItem('platinum_registered_users');
+            if (!usuariosGuardados) {
+                const demoUsers = [
+                    {
+                        identificador: 'socio@platinumclub.com',
+                        password: 'password123',
+                        nombre: 'Socio VIP',
+                        plan: 'Platinum VIP'
+                    },
+                    {
+                        identificador: '8095551234',
+                        password: 'password123',
+                        nombre: 'Juan Pérez',
+                        plan: 'Steel'
+                    }
+                ];
+                localStorage.setItem('platinum_registered_users', JSON.stringify(demoUsers));
+            }
+        }
+        cargarUsuariosDemo();
+
+        // 3. Manejo del Submit del Formulario
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const errorBox = document.getElementById('errorBox');
+            errorBox.classList.add('hidden');
+
+            const usuarioVal = document.getElementById('usuario').value.trim();
+            const passwordVal = passwordInput.value.trim();
+
+            if (!usuarioVal || !passwordVal) {
+                mostrarError('Por favor completa todos los campos.');
+                return;
+            }
+
+            const listaUsuarios = JSON.parse(localStorage.getItem('platinum_registered_users') || '[]');
+
+            const usuarioEncontrado = listaUsuarios.find(u => 
+                u.identificador.toLowerCase() === usuarioVal.toLowerCase()
+            );
+
+            if (!usuarioEncontrado) {
+                mostrarError('El correo o teléfono ingresado no está registrado.');
+                return;
+            }
+
+            if (usuarioEncontrado.password !== passwordVal) {
+                mostrarError('Contraseña incorrecta. Inténtalo de nuevo.');
+                return;
+            }
+
+            // Sesión Correcta
+            const sesion = {
+                nombre: usuarioEncontrado.nombre,
+                membresía: usuarioEncontrado.plan || 'Platinum VIP',
+                precio: '$85.00',
+                transaccion: 'LOGIN-PLAT-' + Math.floor(Math.random() * 100000)
+            };
+
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('platinumUserSession', JSON.stringify(sesion));
+
+            // Redirección al Dashboard en Next.js
+            const urlDashboard = `http://localhost:3001/?nombre=${encodeURIComponent(usuarioEncontrado.nombre)}&plan=${encodeURIComponent(sesion.membresía)}`;
+            window.location.href = urlDashboard;
+        });
+
+        function mostrarError(mensaje) {
+            const errorBox = document.getElementById('errorBox');
+            errorBox.textContent = mensaje;
+            errorBox.classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platinum Gym | Club de Fitness Premium & Spa</title>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo" aria-label="Platinum Gym Inicio">
+                <span class="logo-accent">P</span>LATINUM
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#welcome" class="nav-link">Inicio</a>
+                <a href="#amenities" class="nav-link">Instalaciones</a>
+                <a href="#plans" class="nav-link">Membresías</a>
+                <a href="#rules" class="nav-link">Reglamento</a>
+                <a href="login.html" class="nav-link nav-login-btn">Iniciar Sesión</a>
+                <a href="#register" class="nav-btn">Unirse al Club</a>
+            </nav>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Welcome Hero Section -->
+    <section class="hero" id="welcome">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-glow-1"></div>
+        <div class="hero-glow-2"></div>
+        <div class="hero-content">
+            <span class="hero-badge">Club Exclusivo</span>
+            <h1 class="hero-title">Redefine tus límites. <br>Experimenta el <span class="text-gradient">lujo del bienestar</span>.</h1>
+            <p class="hero-subtitle">Un espacio diseñado para mentes y cuerpos exigentes. Tecnología de vanguardia, entrenamientos personalizados y relajación absoluta en un entorno sofisticado.</p>
+            <div class="hero-actions">
+                <a href="#plans" class="btn btn-primary">Ver Planes Premium</a>
+                <a href="#amenities" class="btn btn-secondary">Explorar Club</a>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <span>Deslizar para descubrir</span>
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities / Features Section -->
+    <section class="amenities-section" id="amenities">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-subtitle">Instalaciones Platinum</span>
+                <h2 class="section-title">El estándar de la exclusividad</h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="amenities-grid">
+                <div class="amenity-card reveal">
+                    <div class="amenity-img-container">
+                        <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=600&auto=format&fit=crop" alt="Máquinas inteligentes de gimnasio de última generación" class="amenity-img">
+                    </div>
+                    <div class="amenity-info">
+                        <div class="amenity-icon-wrapper">
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6.5 3H3.5C2.67157 3 2 3.67157 2 4.5V19.5C2 20.3284 2.67157 21 3.5 21H6.5C7.32843 21 8 20.3284 8 19.5V4.5C8 3.67157 7.32843 3 6.5 3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M20.5 3H17.5C16.6716 3 16 3.67157 16 4.5V19.5C16 20.3284 16.6716 21 17.5 21H20.5C21.3284 21 22 20.3284 22 19.5V4.5C22 3.67157 21.3284 3 20.5 3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 7H16" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 17H16" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="amenity-card-title">Tecnología Inteligente</h3>
+                        <p class="amenity-card-description">Máquinas de última generación con biomecánica avanzada y seguimiento digital de rendimiento integrado de forma personalizada.</p>
+                    </div>
+                </div>
+
+                <div class="amenity-card reveal">
+                    <div class="amenity-img-container">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=600&auto=format&fit=crop" alt="Entrenador personal asesorando a un cliente" class="amenity-img">
+                    </div>
+                    <div class="amenity-info">
+                        <div class="amenity-icon-wrapper">
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M6 21V19C6 16.7909 7.79086 15 10 15H14C16.2091 15 18 16.7909 18 19V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 12H5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M19 12H22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="amenity-card-title">Entrenadores de Élite</h3>
+                        <p class="amenity-card-description">Expertos dedicados a esculpir tu potencial, diseñando planes a medida basados en ciencia deportiva avanzada y nutrición de precisión.</p>
+                    </div>
+                </div>
+
+                <div class="amenity-card reveal">
+                    <div class="amenity-img-container">
+                        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=600&auto=format&fit=crop" alt="Área de Spa y relajación" class="amenity-img">
+                    </div>
+                    <div class="amenity-info">
+                        <div class="amenity-icon-wrapper">
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 22C12 22 20 18 20 12C20 9 18 6.5 15.5 5.5C14.5 7.5 13 8.5 12 8.5C11 8.5 9.5 7.5 8.5 5.5C6 6.5 4 9 4 12C4 18 12 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 2V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M12 8.5C13 11 16 12.5 19 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M12 8.5C11 11 8 12.5 5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="amenity-card-title">Spa & Relajación</h3>
+                        <p class="amenity-card-description">Desconecta en nuestras termas, saunas finlandesas, baño turco y cabinas de masajes terapéuticos para una recuperación física e intelectual.</p>
+                    </div>
+                </div>
+
+                <div class="amenity-card reveal">
+                    <div class="amenity-img-container">
+                        <img src="https://images.unsplash.com/photo-1523362628745-0c100150b504?q=80&w=600&auto=format&fit=crop" alt="Estación de hidratación e infusiones" class="amenity-img">
+                    </div>
+                    <div class="amenity-info">
+                        <div class="amenity-icon-wrapper">
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 22C16.4183 22 20 18.4183 20 14C20 8 12 2 12 2C12 2 4 8 4 14C4 18.4183 7.58172 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9.5 14C9.5 14 10.5 13 12 13C13.5 13 14.5 14 14.5 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 17V20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="amenity-card-title">Hidratación Ilimitada</h3>
+                        <p class="amenity-card-description">Acceso libre a estaciones de agua alcalina purificada, elixires isotónicos infusionados y toallas heladas para mantener tu frescura durante el entreno.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscription Plans Section -->
+    <section class="plans-section" id="plans">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-subtitle">Membresías Exclusivas</span>
+                <h2 class="section-title">Elige tu nivel de acceso</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="plans-grid">
+                <div class="plan-card reveal">
+                    <div class="plan-badge">Esencial</div>
+                    <h3 class="plan-name">Steel</h3>
+                    <div class="plan-price">
+                        <span class="currency">$</span>
+                        <span class="amount">85</span>
+                        <span class="period">/ mes</span>
+                    </div>
+                    <p class="plan-desc">Perfecto para atletas independientes que buscan instalaciones de primer nivel.</p>
+                    <ul class="plan-features">
+                        <li>Acceso libre a la zona de máquinas</li>
+                        <li>Vestuarios premium con lockers</li>
+                        <li>Clases grupales seleccionadas</li>
+                        <li class="disabled">Acceso libre a Spa & Termas</li>
+                        <li class="disabled">Entrenador personal e hidratación VIP</li>
+                    </ul>
+                    <a href="#register" class="btn btn-card-action" onclick="selectPlan('steel')">Adquirir Steel</a>
+                </div>
+
+                <div class="plan-card featured reveal">
+                    <div class="plan-badge featured-badge">Recomendado</div>
+                    <h3 class="plan-name">Titanium</h3>
+                    <div class="plan-price">
+                        <span class="currency">$</span>
+                        <span class="amount">160</span>
+                        <span class="period">/ mes</span>
+                    </div>
+                    <p class="plan-desc">El equilibrio ideal entre fuerza y bienestar integral en el club.</p>
+                    <ul class="plan-features">
+                        <li>Acceso libre a máquinas y Spa</li>
+                        <li>Hidratación ilimitada y elixires</li>
+                        <li>Lockers VIP e higiene premium</li>
+                        <li>2 Sesiones de coaching personal al mes</li>
+                        <li class="disabled">Acceso 24/7 y VIP Lounge privado</li>
+                    </ul>
+                    <a href="#register" class="btn btn-card-action btn-featured" onclick="selectPlan('titanium')">Adquirir Titanium</a>
+                </div>
+
+                <div class="plan-card vip reveal">
+                    <div class="plan-badge vip-badge">Prestigio</div>
+                    <h3 class="plan-name">Platinum VIP</h3>
+                    <div class="plan-price">
+                        <span class="currency">$</span>
+                        <span class="amount">290</span>
+                        <span class="period">/ mes</span>
+                    </div>
+                    <p class="plan-desc">La cumbre de la experiencia deportiva, servicios ilimitados sin restricciones.</p>
+                    <ul class="plan-features">
+                        <li>Acceso 24/7 libre y VIP Lounge</li>
+                        <li>Coaching personal diario de élite</li>
+                        <li>Cabina de Spa privada e invitados gratis</li>
+                        <li>Asesoría nutricional y fisioterapia semanal</li>
+                        <li>Estacionamiento con Valet Parking exclusivo</li>
+                    </ul>
+                    <a href="#register" class="btn btn-card-action btn-vip" onclick="selectPlan('platinum-vip')">Adquirir Platinum VIP</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gym Rules Section -->
+    <section class="rules-section" id="rules">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-subtitle">Código de Honor</span>
+                <h2 class="section-title">El Decálogo Platinum</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="rules-content">
+                <p class="rules-intro">Para garantizar un ambiente de máximo confort, rendimiento y respeto mutuo, todos los miembros del Club se comprometen a respetar las siguientes pautas básicas de etiqueta:</p>
+                
+                <div class="rules-grid">
+                    <div class="rule-item reveal">
+                        <div class="rule-num">01</div>
+                        <div class="rule-text-wrapper">
+                            <h4 class="rule-item-title">Código de Vestimenta</h4>
+                            <p class="rule-item-desc">Se requiere indumentaria deportiva adecuada de alta calidad y calzado deportivo exclusivamente limpio para salas de entrenamiento.</p>
+                        </div>
+                    </div>
+                    <div class="rule-item reveal">
+                        <div class="rule-num">02</div>
+                        <div class="rule-text-wrapper">
+                            <h4 class="rule-item-title">Preservar el Silencio</h4>
+                            <p class="rule-item-desc">Mantén tus dispositivos de comunicación en modo vibración. Queda estrictamente prohibido utilizar llamadas en altavoz o reproducir música personal sin auriculares.</p>
+                        </div>
+                    </div>
+                    <div class="rule-item reveal">
+                        <div class="rule-num">03</div>
+                        <div class="rule-text-wrapper">
+                            <h4 class="rule-item-title">Higiene y Sanitización</h4>
+                            <p class="rule-item-desc">Utiliza las toallas provistas por el club en todos los equipamientos y desinfecta las superficies que utilices con los kits premium de limpieza personal.</p>
+                        </div>
+                    </div>
+                    <div class="rule-item reveal">
+                        <div class="rule-num">04</div>
+                        <div class="rule-text-wrapper">
+                            <h4 class="rule-item-title">Orden del Templo</h4>
+                            <p class="rule-item-desc">Devuelve todas las mancuernas, barras y discos a sus respectivos soportes tras finalizar cada set. Deja las estaciones de entrenamiento listas para el siguiente miembro.</p>
+                        </div>
+                    </div>
+                    <div class="rule-item reveal">
+                        <div class="rule-num">05</div>
+                        <div class="rule-text-wrapper">
+                            <h4 class="rule-item-title">Reserva de Instalaciones</h4>
+                            <p class="rule-item-desc">Toda clase grupal o sesión con entrenador de élite requiere reserva obligatoria previa a través del portal y una puntualidad estricta de 5 minutos de cortesía.</p>
+                        </div>
+                    </div>
+                    <div class="rule-item reveal">
+                        <div class="rule-num">06</div>
+                        <div class="rule-text-wrapper">
+                            <h4 class="rule-item-title">Acceso Intransferible</h4>
+                            <p class="rule-item-desc">El ingreso digital mediante biometría es de carácter personal e intransferible. Los invitados de miembros VIP deberán registrarse en la recepción principal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration & Payment Form Section -->
+    <section class="register-section" id="register">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-subtitle">Paso Final</span>
+                <h2 class="section-title">Formulario de Incorporación</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="form-container reveal">
+                <div class="form-row">
+                    <!-- Form Inputs Column -->
+                    <div class="form-inputs-col">
+                        <h3 class="form-col-title">Información del Miembro</h3>
+                        <form id="membershipForm" autocomplete="off">
+                            <div class="form-group">
+                                <label for="nombre">Nombre Completo</label>
+                                <input type="text" id="nombre" name="nombre" placeholder="Ej. Alejandro Silva" autocomplete="name" required>
+                            </div>
+                            
+                            <!-- Campos físicos integrados -->
+                            <div class="form-group-row">
+                                <div class="form-group">
+                                    <label for="edad">Edad</label>
+                                    <input type="number" id="edad" name="edad" placeholder="25" min="16" max="100" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="peso">Peso (kg)</label>
+                                    <input type="number" id="peso" name="peso" placeholder="70" step="0.1" min="30" max="300" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="altura">Altura (m)</label>
+                                    <input type="number" id="altura" name="altura" placeholder="1.75" step="0.01" min="1.00" max="2.50" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group-row">
+                                <div class="form-group">
+                                    <label for="correo">Correo Electrónico</label>
+                                    <input type="email" id="correo" name="correo" placeholder="alejandro@example.com" autocomplete="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="telefono">Teléfono</label>
+                                    <input type="tel" id="telefono" name="telefono" placeholder="+1 809 000 0000" autocomplete="off" required>
+                                </div>
+                            </div>
+
+                            <!-- Campo de Contraseña para creación de cuenta/DB -->
+                            <div class="form-group">
+                                <label for="password">Contraseña</label>
+                                <input type="password" id="password" name="password" placeholder="Crea tu contraseña segura" autocomplete="new-password" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="plan">Membresía Seleccionada</label>
+                                <select id="plan" name="plan" onchange="updateSelectedPlanDetails()" required>
+                                    <option value="" disabled selected>Selecciona tu plan...</option>
+                                    <option value="steel">Steel — $85.00 / mes</option>
+                                    <option value="titanium">Titanium — $160.00 / mes</option>
+                                    <option value="platinum-vip">Platinum VIP — $290.00 / mes</option>
+                                </select>
+                            </div>
+
+                            <h3 class="form-col-title mt-4">Detalles de Pago Seguro</h3>
+                            
+                            <div class="form-group">
+                                <label for="cardNumInput">Número de Tarjeta</label>
+                                <input type="text" id="cardNumInput" name="tarjeta_numero" maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="cc-number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cardNameInput">Nombre en la Tarjeta</label>
+                                <input type="text" id="cardNameInput" name="tarjeta_nombre" placeholder="ALEJANDRO SILVA" autocomplete="cc-name" required>
+                            </div>
+                            <div class="form-group-row">
+                                <div class="form-group">
+                                    <label for="cardExpInput">Vencimiento</label>
+                                    <input type="text" id="cardExpInput" name="tarjeta_vencimiento" placeholder="MM/AA" maxlength="5" autocomplete="cc-exp" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cardCvvInput">CVV</label>
+                                    <input type="password" id="cardCvvInput" name="tarjeta_cvv" placeholder="•••" maxlength="4" autocomplete="cc-csc" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-submit" id="submitBtn">
+                                <span class="btn-text">Completar Registro</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right Column: Cards Preview & Summary -->
+                    <div class="form-card-col">
+                        <!-- Tarjeta de Crédito Interactiva -->
+                        <div class="credit-card-preview" id="creditCard">
+                            <div class="card-face front">
+                                <div class="card-header-row">
+                                    <div class="card-brand-text">
+                                        <span class="card-brand-title">PLATINUM</span>
+                                        <span class="card-brand-subtitle">CLUB</span>
+                                    </div>
+                                    <div class="card-chip"></div>
+                                </div>
+                                <div class="card-number-label" id="cardNumberLabel">4598 4954 5949 8499</div>
+                                <div class="card-footer-row">
+                                    <div class="card-holder-section">
+                                        <span class="card-section-title">TITULAR</span>
+                                        <div class="card-value" id="cardNameLabel">HAL</div>
+                                    </div>
+                                    <div class="card-expires-section">
+                                        <span class="card-section-title">VENCE</span>
+                                        <div class="card-value" id="cardExpLabel">44/55</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-face back">
+                                <div class="card-black-stripe"></div>
+                                <div class="card-cvv-section-container">
+                                    <div class="card-cvv-box">
+                                        <div class="cvv-line-pattern"></div>
+                                        <div class="card-cvv-value" id="cardCvvLabel">• • •</div>
+                                    </div>
+                                </div>
+                                <div class="card-back-footer">
+                                    <p class="card-legal-text">Propiedad exclusiva de Platinum Club. Uso restringido sujeto a términos y condiciones del gimnasio.</p>
+                                    <div class="card-secure-chip-badge">SECURE CHIP</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta de Resumen de Suscripción Original -->
+                        <div class="subscription-summary-card">
+                            <h3 class="summary-title">Resumen de Suscripción</h3>
+                            <div class="summary-row">
+                                <span class="summary-label">Membresía:</span>
+                                <span class="summary-value" id="summaryPlanName">Titanium</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Costo Mensual:</span>
+                                <span class="summary-value" id="summaryPlanPrice">$160.00 / mes</span>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-total-row">
+                                <span class="summary-total-label">Total Hoy:</span>
+                                <span class="summary-total-value" id="summaryTotalToday">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo footer-logo" aria-label="Platinum Gym Inicio"><span class="logo-accent">P</span>LATINUM</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Éxito -->
+    <div id="successModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="success-icon-wrapper">
+                <svg class="success-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            
+            <h3 class="modal-title">¡Bienvenido al Olimpo Platinum!</h3>
+            <p class="modal-desc">
+                Tu pago de <span id="modalPlanPrice" class="highlight">$0.00</span> ha sido procesado de manera segura. Hemos enviado un correo electrónico de confirmación con tu credencial biométrica temporal y detalles para tu primera sesión.
+            </p>
+
+            <!-- Recibo interno de confirmación -->
+            <div class="receipt-box">
+                <div class="receipt-item">
+                    <span>Miembro:</span>
+                    <strong id="receiptName">---</strong>
+                </div>
+                <div class="receipt-item">
+                    <span>Membresía:</span>
+                    <strong id="receiptPlan">---</strong>
+                </div>
+                <div class="receipt-item">
+                    <span>Transacción:</span>
+                    <strong id="receiptTx">TXN-PLAT-000000</strong>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-primary w-full" onclick="closeSuccessModal()">
+                Comenzar mi Experiencia
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts de JS -->
+    <script src="index.js"></script>
+</body>
+</html>
