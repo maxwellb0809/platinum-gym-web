@@ -1,15 +1,16 @@
 const express = require('express');
 const mysql = require('mysql2');
 const bodyParser = require('body-parser');
+const path = require('path');
 const app = express();
 
 // Configuración de la base de datos
 const db = mysql.createConnection({
-    host: 'localhost',
-    port: 3307,
-    user: 'root',
-    password: '', 
-    database: 'platinumgym' 
+    host: process.env.DB_HOST || 'localhost',
+    port: process.env.DB_PORT || 3307,
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '', 
+    database: process.env.DB_NAME || 'platinumgym' 
 });
 
 db.connect((err) => {
@@ -21,11 +22,16 @@ db.connect((err) => {
 });
 
 app.use(bodyParser.json());
-app.use(express.static('.'));
+// Servir archivos estáticos como CSS, imágenes y JS de la carpeta
+app.use(express.static(path.join(__dirname, './')));
+
+// --- RUTA PRINCIPAL (Para que cargue el index.html en Vercel) ---
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
+});
 
 // --- RUTA DE REGISTRO INTELIGENTE ---
 app.post('/register', (req, res) => {
-    // Normalizamos los datos y limpiamos espacios en el correo
     const nombre = req.body.nombre || req.body.cardNameInput || 'Cliente';
     const correo = req.body.correo ? req.body.correo.trim().toLowerCase() : '';
     const telefono = req.body.telefono && req.body.telefono.trim() !== '' ? req.body.telefono : null;
@@ -38,7 +44,6 @@ app.post('/register', (req, res) => {
         return res.status(400).json({ message: "El correo electrónico es obligatorio." });
     }
     
-    // Usamos INSERT con ON DUPLICATE KEY UPDATE para que nunca falle por correo duplicado
     const sqlQuery = `
         INSERT INTO usuarios (nombre, correo, telefono, edad, peso, altura, plan, fecha_membresia) 
         VALUES (?, ?, ?, ?, ?, ?, ?, CURRENT_DATE)
@@ -61,6 +66,11 @@ app.post('/register', (req, res) => {
     });
 });
 
-app.listen(3000, () => {
-    console.log("Servidor corriendo en http://localhost:3000");
-});
+// Para local corre en el 3000, para Vercel exportamos app
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(3000, () => {
+        console.log("Servidor corriendo en http://localhost:3000");
+    });
+}
+
+module.exports = app;

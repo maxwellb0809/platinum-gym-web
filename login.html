@@ -195,8 +195,9 @@
             localStorage.setItem('isLoggedIn', 'true');
             localStorage.setItem('platinumUserSession', JSON.stringify(sesion));
 
-            // Redirección al Dashboard en Next.js
-            const urlDashboard = `http://localhost:3001/?nombre=${encodeURIComponent(usuarioEncontrado.nombre)}&plan=${encodeURIComponent(sesion.membresía)}`;
+            // Redirección a Vercel
+            const urlDashboard = `https://premium-gym-dashboard-tajj.vercel.app/?nombre=${encodeURIComponent(sesion.nombre)}&plan=${encodeURIComponent(sesion.membresía)}&precio=${encodeURIComponent(sesion.precio)}&txn=${encodeURIComponent(sesion.transaccion)}`;
+
             window.location.href = urlDashboard;
         });
 
