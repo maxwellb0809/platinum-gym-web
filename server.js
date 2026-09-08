@@ -23,7 +23,7 @@ db.connect((err) => {
 
 app.use(bodyParser.json());
 // Servir archivos estáticos como CSS, imágenes y JS de la carpeta
-app.use(express.static(path.join(__dirname, './')));
+app.use(express.static(__dirname));
 
 // --- RUTA PRINCIPAL (Para que cargue el index.html en Vercel) ---
 app.get('/', (req, res) => {
