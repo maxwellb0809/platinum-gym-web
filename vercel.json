@@ -1,7 +1,1 @@
-{
-"rewrites": [
-{ "source": "/api/(.*)", "destination": "/server.js" },
-{ "source": "/register", "destination": "/server.js" },
-{ "source": "/(.*)", "destination": "/index.html" }
-]
-}
+{}
