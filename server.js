@@ -3,7 +3,6 @@ const express = require('express');
 const mysql = require('mysql2');
 const bodyParser = require('body-parser');
 const path = require('path');
-const PDFDocument = require('pdfkit');
 const {
     BlobServiceClient,
     generateBlobSASQueryParameters,
@@ -59,8 +58,10 @@ function buildReceiptBlobName(correo) {
     return `recibo-${safeEmail}.pdf`;
 }
 
-// Helper: generar recibo en PDF como Buffer en memoria
-function generateReceiptPdfBuffer(data) {
+// Helper: generar recibo en PDF como Buffer en memoria (import dinámico para evitar ERR_REQUIRE_ESM)
+async function generateReceiptPdfBuffer(data) {
+    const { default: PDFDocument } = await import('pdfkit');
+
     return new Promise((resolve, reject) => {
         const doc = new PDFDocument({ margin: 50 });
         const chunks = [];
