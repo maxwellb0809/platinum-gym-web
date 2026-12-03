@@ -1,51 +1,46 @@
 <div align="center">
 
-# 🏋️‍♂️ Platinum Gym Web
+# 🏋️‍♂️ PLATINUM GYM WEB
+### *Club de Fitness Premium & Spa — Plataforma Full-Stack con Infraestructura Cloud*
 
-> Plataforma web interactiva desarrollada para la gestión y presentación de servicios del gimnasio, optimizada para ofrecer una experiencia fluida y moderna a los usuarios.
+![Status](https://img.shields.io/badge/Status-Active_Portfolio-d4af37?style=for-the-badge&labelColor=09090b)
+![Frontend](https://img.shields.io/badge/Frontend-HTML5_·_CSS3_·_JS_(ES6+)-18181b?style=for-the-badge&labelColor=09090b&logoColor=facc15)
+![Backend](https://img.shields.io/badge/Backend-Node.js_·_Express.js-18181b?style=for-the-badge&labelColor=09090b&logoColor=4ade80)
+![Cloud](https://img.shields.io/badge/Cloud-Azure_Blob_Storage_·_SAS-09090b?style=for-the-badge&labelColor=18181b&color=d4af37)
+![Database](https://img.shields.io/badge/Database-MySQL-09090b?style=for-the-badge&labelColor=18181b&color=eab308)
+![Deployment](https://img.shields.io/badge/Deploy-Vercel-09090b?style=for-the-badge&labelColor=18181b&color=d4af37)
 
-[![Status](https://img.shields.io/badge/Status-Completado-success?style=flat-square)]()
-[![Frontend](https://img.shields.io/badge/Frontend-HTML5_%2F_CSS3_%2F_JS-blue?style=flat-square&logo=html5&logoColor=white)]()
-[![Backend](https://img.shields.io/badge/Backend-Node.js_%2F_Express-green?style=flat-square&logo=node.js&logoColor=white)]()
-[![Deployment](https://img.shields.io/badge/Vercel-Deployed-black?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com)
+<p>
+  <strong>Plataforma web integral para incorporación de miembros, gestión de membresías (Steel, Titanium, Platinum VIP), validación de seguridad y emisión de recibos en PDF almacenados en la nube.</strong>
+</p>
 
 </div>
 
 ---
 
-## 🎯 Acerca del Proyecto
+## ✨ Características Principales
 
-**Platinum Gym Web** es una aplicación diseñada para optimizar la interacción de los miembros con el gimnasio. Combina una interfaz visual atractiva con un backend estructurado para manejar la lógica de la plataforma y asegurar un rendimiento óptimo en la nube.
-
----
-
-## 🛠️ Tecnologías y Herramientas
-
-El proyecto está construido utilizando tecnologías web modernas:
-
-* **Estructura e Interfaz:** HTML5, CSS3, JavaScript (ES6+)
-* **Servidor y Backend:** Node.js, Express.js
-* **Control de Versiones:** Git & GitHub
-* **Despliegue (CI/CD):** Vercel
+* **🎨 Interfaz Oscura & Dorada de Alta Gama:** Landing page responsiva con tarjeta de crédito interactiva en tiempo real, resumen de suscripción dinámico y vista de facturación/historial de pagos.
+* **🔐 Validación Robusta de Contraseña:** Control de longitud (`8–24` caracteres), verificación en tiempo real de mayúsculas, minúsculas, números y caracteres especiales, checklist visual y botón para mostrar/ocultar clave.
+* **📄 Generación y Descarga Segura de Recibos PDF:** Creación automática de comprobantes de transacción (`TXN-PLAT-...`) respaldados en **Azure Blob Storage** y entregados mediante **SAS Tokens (Shared Access Signatures)** temporales desde el endpoint `/api/recibo`.
+* **🗄️ Persistencia y Resiliencia en Producción:** Integración con **MySQL** (`platinumgym`) para almacenar registros y transacciones, con mecanismos *fail-safe* para entornos serverless o sin acceso directo a base de datos local.
 
 ---
 
-## 📂 Estructura del Repositorio
+## ☁️ Arquitectura & Infraestructura Cloud
 
-| Archivo / Carpeta | Descripción |
-| :--- | :--- |
-| `index.html` / `index.js` | Página principal de presentación y lógica del cliente. |
-| `login.html` | Interfaz de autenticación y acceso de usuarios. |
-| `server.js` | Archivo principal del servidor backend (Node.js/Express). |
-| `vercel.json` | Configuración de rutas y despliegue para Vercel. |
-| `package.json` | Dependencias y scripts de configuración del proyecto. |
-
----
-
-## 🚀 Instalación y Ejecución Local
-
-Si deseas clonar y probar este proyecto en tu entorno local, sigue estos sencillos pasos:
-
-1. **Clona el repositorio:**
-   ```bash
-   git clone [https://github.com/maxwellb0809/platinum-gym-web.git](https://github.com/maxwellb0809/platinum-gym-web.git)
+```text
+[ Cliente Web (HTML5 / CSS3 / JS) ]
+        │
+        ├── Registro + Validación de Contraseña + Tarjeta Interactiva
+        ▼
+[ API Backend (Node.js / Express - server.js) ]
+        │
+        ├──▶ [ Base de Datos MySQL (platinumgym) ]  ──▶ Miembros y transacciones
+        │
+        └──▶ [ Azure Blob Storage (Contenedor de Recibos) ]
+                    │
+                    └── Genera SAS Token temporal (15 min) via /api/recibo
+                          │
+                          ▼
+               [ Descarga segura del PDF ]
