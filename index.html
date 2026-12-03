@@ -10,6 +10,72 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- CSS Stylesheet -->
     <link rel="stylesheet" href="index.css">
+    <style>
+        .password-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .password-input-wrapper input {
+            width: 100%;
+            padding-right: 76px;
+        }
+        .toggle-password-btn {
+            position: absolute;
+            right: 10px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #d4d4d8;
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 0.72rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .toggle-password-btn:hover {
+            border-color: rgba(250, 204, 21, 0.5);
+            color: #facc15;
+        }
+        .password-rules-box {
+            margin-top: 8px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.78rem;
+        }
+        .password-rules-title {
+            margin: 0 0 6px 0;
+            color: #a1a1aa;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .password-rules-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 4px 10px;
+        }
+        .password-rule {
+            color: #a1a1aa;
+            transition: color 0.2s ease;
+        }
+        .password-rule.valid {
+            color: #4ade80;
+            font-weight: 500;
+        }
+        .password-rule.invalid-submit {
+            color: #f87171;
+        }
+        @media (max-width: 560px) {
+            .password-rules-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
     <!-- Header Navigation -->
@@ -315,10 +381,35 @@
                                 </div>
                             </div>
 
-                            <!-- Campo de Contraseña para creación de cuenta/DB -->
+                            <!-- Campo de Contraseña con reglas de seguridad -->
                             <div class="form-group">
-                                <label for="password">Contraseña</label>
-                                <input type="password" id="password" name="password" placeholder="Crea tu contraseña segura" autocomplete="new-password" required>
+                                <label for="password">Contraseña (8 a 24 caracteres)</label>
+                                <div class="password-input-wrapper">
+                                    <input
+                                        type="password"
+                                        id="password"
+                                        name="password"
+                                        placeholder="Ej. Platinum@2026"
+                                        minlength="8"
+                                        maxlength="24"
+                                        pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,24}$"
+                                        autocomplete="new-password"
+                                        required
+                                    >
+                                    <button type="button" class="toggle-password-btn" id="togglePasswordBtn" aria-label="Mostrar u ocultar contraseña">
+                                        Mostrar
+                                    </button>
+                                </div>
+                                <div class="password-rules-box" id="passwordRulesBox">
+                                    <p class="password-rules-title">Requisitos de seguridad</p>
+                                    <ul class="password-rules-list">
+                                        <li class="password-rule" data-rule="length">• 8 a 24 caracteres</li>
+                                        <li class="password-rule" data-rule="upper">• Al menos 1 mayúscula (A-Z)</li>
+                                        <li class="password-rule" data-rule="lower">• Al menos 1 minúscula (a-z)</li>
+                                        <li class="password-rule" data-rule="number">• Al menos 1 número (0-9)</li>
+                                        <li class="password-rule" data-rule="special">• Al menos 1 carácter especial (!@#$)</li>
+                                    </ul>
+                                </div>
                             </div>
 
                             <div class="form-group">
@@ -466,5 +557,78 @@
 
     <!-- Scripts de JS -->
     <script src="index.js"></script>
+    <script>
+        (function () {
+            const passwordInput = document.getElementById('password');
+            const toggleBtn = document.getElementById('togglePasswordBtn');
+            const form = document.getElementById('membershipForm');
+            const ruleElements = document.querySelectorAll('.password-rule');
+
+            if (!passwordInput) return;
+
+            const checks = {
+                length: (val) => val.length >= 8 && val.length <= 24,
+                upper: (val) => /[A-Z]/.test(val),
+                lower: (val) => /[a-z]/.test(val),
+                number: (val) => /\d/.test(val),
+                special: (val) => /[^A-Za-z0-9]/.test(val)
+            };
+
+            function evaluatePassword(showMissingAsError = false) {
+                const value = passwordInput.value || '';
+                let allValid = true;
+
+                ruleElements.forEach((el) => {
+                    const ruleKey = el.getAttribute('data-rule');
+                    const passed = checks[ruleKey] ? checks[ruleKey](value) : false;
+
+                    el.classList.remove('valid', 'invalid-submit');
+
+                    if (passed) {
+                        el.classList.add('valid');
+                    } else {
+                        allValid = false;
+                        if (showMissingAsError && value.length > 0) {
+                            el.classList.add('invalid-submit');
+                        }
+                    }
+                });
+
+                if (!allValid && value.length > 0) {
+                    passwordInput.setCustomValidity(
+                        'La contraseña debe tener entre 8 y 24 caracteres e incluir mayúscula, minúscula, número y carácter especial.'
+                    );
+                } else {
+                    passwordInput.setCustomValidity('');
+                }
+
+                return allValid;
+            }
+
+            passwordInput.addEventListener('input', () => {
+                evaluatePassword(false);
+            });
+
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    const isHidden = passwordInput.type === 'password';
+                    passwordInput.type = isHidden ? 'text' : 'password';
+                    toggleBtn.textContent = isHidden ? 'Ocultar' : 'Mostrar';
+                });
+            }
+
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    const valid = evaluatePassword(true);
+                    if (!valid) {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                        passwordInput.reportValidity();
+                        passwordInput.focus();
+                    }
+                }, true);
+            }
+        })();
+    </script>
 </body>
 </html>
