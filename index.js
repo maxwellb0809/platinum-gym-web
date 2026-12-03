@@ -322,6 +322,42 @@ function mostrarEnlaceReciboEnModal(successModal, reciboUrl) {
     enlaceRecibo.href = reciboUrl;
 }
 
+async function enviarRegistroConFallback(payload) {
+    const baseUrl = (window.PLATINUM_API_BASE_URL || '').replace(/\/+$/, '');
+    const endpoints = [`${baseUrl}/api/register`, `${baseUrl}/register`];
+
+    let ultimaRespuesta = null;
+    let ultimoTexto = '';
+
+    for (const url of endpoints) {
+        const respuesta = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        const texto = await respuesta.text();
+        ultimaRespuesta = respuesta;
+        ultimoTexto = texto;
+
+        // Si no es 404 ni 405, encontramos una ruta activa del backend
+        if (respuesta.status !== 404 && respuesta.status !== 405) {
+            break;
+        }
+    }
+
+    let data = {};
+    if (ultimoTexto) {
+        try {
+            data = JSON.parse(ultimoTexto);
+        } catch (_) {
+            data = { message: ultimoTexto };
+        }
+    }
+
+    return { respuesta: ultimaRespuesta, data };
+}
+
 window.handlePaymentSubmit = async function(event) {
     if (event) event.preventDefault();
 
@@ -356,23 +392,24 @@ window.handlePaymentSubmit = async function(event) {
     let reciboUrl = null;
 
     try {
-        const respuesta = await fetch('/register', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                nombre: nombreUsuario,
-                correo: correoOTelefono,
-                telefono: telefonoUsuario,
-                edad: edadNumero,
-                peso: pesoNumero,
-                altura: alturaNumero,
-                plan: selectedPlanId
-            })
+        const { respuesta, data: dataBackend } = await enviarRegistroConFallback({
+            nombre: nombreUsuario,
+            correo: correoOTelefono,
+            telefono: telefonoUsuario,
+            edad: edadNumero,
+            peso: pesoNumero,
+            altura: alturaNumero,
+            plan: selectedPlanId,
+            password: passwordUsuario
         });
 
-        const dataBackend = await respuesta.json();
-        if (!respuesta.ok) {
-            alert(dataBackend.message || 'No se pudo completar el registro.');
+        if (!respuesta || !respuesta.ok) {
+            const statusCode = respuesta ? respuesta.status : 'sin respuesta';
+            const detalleError = (dataBackend && typeof dataBackend.message === 'string' && !dataBackend.message.trim().startsWith('<!DOCTYPE'))
+                ? dataBackend.message
+                : `El servidor respondió con estado ${statusCode} en /register.`;
+
+            alert(detalleError);
             if (submitBtn) submitBtn.disabled = false;
             if (btnText) btnText.textContent = 'Completar Registro';
             return;
