@@ -13,27 +13,40 @@ const {
 
 const app = express();
 
-// Configuración de la base de datos
-const db = mysql.createConnection({
-    host: process.env.DB_HOST || 'localhost',
-    port: process.env.DB_PORT || 3307,
-    user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'platinumgym',
-    connectTimeout: 4000
-});
+// Configuración de la base de datos (Pool para evitar conexiones colgadas)
+const hasDbConfig = Boolean(process.env.DB_HOST && process.env.DB_USER && process.env.DB_NAME);
+const dbPool = hasDbConfig
+    ? mysql.createPool({
+          host: process.env.DB_HOST,
+          port: Number(process.env.DB_PORT || 3307),
+          user: process.env.DB_USER,
+          password: process.env.DB_PASSWORD || '',
+          database: process.env.DB_NAME,
+          waitForConnections: true,
+          connectionLimit: 4,
+          connectTimeout: 4000
+      })
+    : null;
 
 let dbConnected = false;
 
-db.connect((err) => {
-    if (err) {
-        dbConnected = false;
-        console.error('¡Error al conectar a la base de datos! (El flujo de Azure seguirá disponible si no hay BD remota):', err.code || err.message);
-    } else {
-        dbConnected = true;
-        console.log('¡Conexión exitosa a la base de datos platinumgym!');
-    }
-});
+if (dbPool) {
+    dbPool.getConnection((err, connection) => {
+        if (err) {
+            dbConnected = false;
+            console.error(
+                '¡Error al conectar a la base de datos! (El flujo de Azure seguirá disponible):',
+                err.code || err.message
+            );
+        } else {
+            dbConnected = true;
+            connection.release();
+            console.log('¡Conexión exitosa a la base de datos platinumgym!');
+        }
+    });
+} else {
+    console.warn('Advertencia: variables DB_* no configuradas; el flujo de Azure seguirá disponible.');
+}
 
 // Configuración de Azure Blob Storage
 const connectionString = process.env.AZURE_STORAGE_CONNECTION_STRING;
@@ -57,7 +70,7 @@ if (connectionString) {
         );
     }
 } else {
-    console.warn('Advertencia: AZURE_STORAGE_CONNECTION_STRING no está definida en .env');
+    console.warn('Advertencia: AZURE_STORAGE_CONNECTION_STRING no está definida en el entorno');
 }
 
 // Helper: sanitizar correo para usarlo como nombre de archivo PDF en Blob Storage
@@ -140,11 +153,11 @@ function generateReadSasUrl(blobName, minutesValid = 15) {
 // Helper: intentar guardar en MySQL sin bloquear Azure si no hay conexión disponible
 function trySaveUserToSql(sqlQuery, params) {
     return new Promise((resolve) => {
-        if (!dbConnected) {
+        if (!dbPool || !dbConnected) {
             return resolve({ saved: false, reason: 'Sin conexión activa a MySQL' });
         }
 
-        db.query(sqlQuery, params, (err) => {
+        dbPool.query(sqlQuery, params, (err) => {
             if (err) {
                 console.error('Error SQL en Registro:', err);
                 return resolve({ saved: false, reason: err.message });
@@ -173,11 +186,14 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-// --- RUTA DE REGISTRO INTELIGENTE + RECIBO PDF EN AZURE ---
-app.post('/register', async (req, res) => {
+// --- HANDLER COMPARTIDO DE REGISTRO + RECIBO PDF EN AZURE ---
+async function handleRegister(req, res) {
     const nombre = req.body.nombre || req.body.cardNameInput || 'Cliente';
-    const correo = req.body.correo ? req.body.correo.trim().toLowerCase() : '';
-    const telefono = req.body.telefono && req.body.telefono.trim() !== '' ? req.body.telefono : null;
+    const correo = req.body.correo ? String(req.body.correo).trim().toLowerCase() : '';
+    const telefono =
+        req.body.telefono && String(req.body.telefono).trim() !== ''
+            ? String(req.body.telefono).trim()
+            : null;
     const edad = req.body.edad && !isNaN(req.body.edad) ? parseInt(req.body.edad, 10) : null;
     const peso = req.body.peso && !isNaN(req.body.peso) ? parseFloat(req.body.peso) : null;
     const altura = req.body.altura && !isNaN(req.body.altura) ? parseFloat(req.body.altura) : null;
@@ -200,7 +216,15 @@ app.post('/register', async (req, res) => {
         fecha_membresia = CURRENT_DATE
     `;
 
-    const sqlResult = await trySaveUserToSql(sqlQuery, [nombre, correo, telefono, edad, peso, altura, plan]);
+    const sqlResult = await trySaveUserToSql(sqlQuery, [
+        nombre,
+        correo,
+        telefono,
+        edad,
+        peso,
+        altura,
+        plan
+    ]);
     const blobName = buildReceiptBlobName(correo);
 
     try {
@@ -242,7 +266,10 @@ app.post('/register', async (req, res) => {
             error: azureErr.message
         });
     }
-});
+}
+
+app.post('/api/register', handleRegister);
+app.post('/register', handleRegister);
 
 // --- RUTA PARA OBTENER ENLACE TEMPORAL (SAS) DE UN RECIBO ---
 app.get('/api/recibo', async (req, res) => {
@@ -279,10 +306,11 @@ app.get('/api/recibo', async (req, res) => {
     }
 });
 
-// Para local corre en el 3000, para Vercel exportamos app
-if (process.env.NODE_ENV !== 'production') {
-    app.listen(3000, () => {
-        console.log('Servidor corriendo en http://localhost:3000');
+// Para local corre en el puerto configurado, para Vercel exportamos app
+if (!process.env.VERCEL) {
+    const port = Number(process.env.PORT || 3000);
+    app.listen(port, () => {
+        console.log(`Servidor corriendo en http://localhost:${port}`);
     });
 }
 
