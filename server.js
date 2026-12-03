@@ -28,26 +28,6 @@ const dbPool = hasDbConfig
       })
     : null;
 
-let dbConnected = false;
-
-if (dbPool) {
-    dbPool.getConnection((err, connection) => {
-        if (err) {
-            dbConnected = false;
-            console.error(
-                '¡Error al conectar a la base de datos! (El flujo de Azure seguirá disponible):',
-                err.code || err.message
-            );
-        } else {
-            dbConnected = true;
-            connection.release();
-            console.log('¡Conexión exitosa a la base de datos platinumgym!');
-        }
-    });
-} else {
-    console.warn('Advertencia: variables DB_* no configuradas; el flujo de Azure seguirá disponible.');
-}
-
 // Configuración de Azure Blob Storage
 const connectionString = process.env.AZURE_STORAGE_CONNECTION_STRING;
 const containerName = process.env.AZURE_CONTAINER_NAME || 'recibos';
@@ -153,8 +133,8 @@ function generateReadSasUrl(blobName, minutesValid = 15) {
 // Helper: intentar guardar en MySQL sin bloquear Azure si no hay conexión disponible
 function trySaveUserToSql(sqlQuery, params) {
     return new Promise((resolve) => {
-        if (!dbPool || !dbConnected) {
-            return resolve({ saved: false, reason: 'Sin conexión activa a MySQL' });
+        if (!dbPool) {
+            return resolve({ saved: false, reason: 'Sin configuración activa de MySQL' });
         }
 
         dbPool.query(sqlQuery, params, (err) => {
@@ -171,15 +151,18 @@ app.use(bodyParser.json());
 // Servir archivos estáticos como CSS, imágenes y JS de la carpeta
 app.use(express.static(__dirname));
 
-// --- RUTA DE SALUD (HEALTH CHECK) ---
-app.get('/health', (req, res) => {
+// --- RUTAS DE SALUD (HEALTH CHECK) ---
+function handleHealth(req, res) {
     res.json({
         status: 'ok',
-        dbConnected,
+        dbConfigured: hasDbConfig,
         azureConfigured: Boolean(containerClient && sharedKeyCredential),
         container: containerName
     });
-});
+}
+
+app.get('/health', handleHealth);
+app.get('/api/health', handleHealth);
 
 // --- RUTA PRINCIPAL (Para que cargue el index.html en Vercel) ---
 app.get('/', (req, res) => {
